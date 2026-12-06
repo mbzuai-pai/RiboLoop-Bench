@@ -1,0 +1,110 @@
+--- a/scripts/function_mrna_coding_potential.py
++++ b/scripts/function_mrna_coding_potential.py
+@@ -145,7 +145,7 @@
+         else:
+             logger.info(f'Eval Accuracy: {accuracy:.4f}, Precision: {precision:.4f}, Recall: {recall:.4f}, F1: {f1:.4f}')
+ 
+-        if accuracy < best_accuracy:
++        if accuracy > best_accuracy:
+             best_accuracy = accuracy
+             early_stopping = 0
+         else:
+--- a/scripts/function_mrna_ribosome_loading.py
++++ b/scripts/function_mrna_ribosome_loading.py
+@@ -125,7 +125,7 @@
+         else:
+             logger.info(f'Eval r2: {r2:.4f}')
+ 
+-        if r2 < best_score:
++        if r2 > best_score:
+             best_score = r2
+             early_stopping = 0
+         else:
+--- a/scripts/function_mrna_subcellular_localization.py
++++ b/scripts/function_mrna_subcellular_localization.py
+@@ -133,7 +133,7 @@
+         else:
+             logger.info(f'Eval Precision: {precision:.4f}, Recall: {recall:.4f}, F1: {f1:.4f}')
+ 
+-        if f1 < best_f1:
++        if f1 > best_f1:
+             best_f1 = f1
+             early_stopping = 0
+         else:
+--- a/scripts/function_ncrna_category_classification.py
++++ b/scripts/function_ncrna_category_classification.py
+@@ -133,7 +133,7 @@
+         else:
+             logger.info(f'Eval Accuracy: {accuracy:.4f}, Precision: {precision:.4f}, Recall: {recall:.4f}, F1: {f1:.4f}')
+ 
+-        if accuracy < best_accuracy:
++        if accuracy > best_accuracy:
+             best_accuracy = accuracy
+             early_stopping = 0
+         else:
+--- a/scripts/function_ncrna_macrorna_subcellular_localization.py
++++ b/scripts/function_ncrna_macrorna_subcellular_localization.py
+@@ -133,7 +133,7 @@
+         else:
+             logger.info(f'Eval_hamming_lossPrecision: {hamming_loss_value:.4f}, Eval_subset_accuracy: {subset_accuracy:.4f}')
+ 
+-        if subset_accuracy < best_score:
++        if subset_accuracy > best_score:
+             best_score = subset_accuracy
+             early_stopping = 0
+         else:
+--- a/scripts/function_premrna_pas.py
++++ b/scripts/function_premrna_pas.py
+@@ -139,7 +139,7 @@
+         else:
+             logger.info(f'Eval Accuracy: {accuracy:.4f}, Precision: {precision:.4f}, Recall: {recall:.4f}, F1: {f1:.4f}')
+ 
+-        if accuracy < best_accuracy:
++        if accuracy > best_accuracy:
+             best_accuracy = accuracy
+             early_stopping = 0
+         else:
+--- a/scripts/function_premrna_splicing_event.py
++++ b/scripts/function_premrna_splicing_event.py
+@@ -139,7 +139,7 @@
+         else:
+             logger.info(f'Eval Accuracy: {accuracy:.4f}, Precision: {precision:.4f}, Recall: {recall:.4f}, F1: {f1:.4f}')
+ 
+-        if f1 < best_f1:
++        if f1 > best_f1:
+             best_f1 = f1
+             early_stopping = 0
+         else:
+--- a/scripts/function_premrna_splicing_site.py
++++ b/scripts/function_premrna_splicing_site.py
+@@ -139,7 +139,7 @@
+         else:
+             logger.info(f'Eval Accuracy: {accuracy:.4f}, Precision: {precision:.4f}, Recall: {recall:.4f}, F1: {f1:.4f}')
+ 
+-        if accuracy < best_accuracy:
++        if accuracy > best_accuracy:
+             best_accuracy = accuracy
+             early_stopping = 0
+         else:
+--- a/scripts/interaction_binary_binding.py
++++ b/scripts/interaction_binary_binding.py
+@@ -133,7 +133,7 @@
+         else:
+             logger.info(f'Eval Accuracy: {accuracy:.4f}, Precision: {precision:.4f}, Recall: {recall:.4f}, F1: {f1:.4f}')
+ 
+-        if f1 < best_f1:
++        if f1 > best_f1:
+             best_f1 = f1
+             early_stopping = 0
+         else:
+--- a/scripts/interaction_systematic_binding.py
++++ b/scripts/interaction_systematic_binding.py
+@@ -133,7 +133,7 @@
+         else:
+             logger.info(f'Eval Accuracy: {accuracy:.4f}, Precision: {precision:.4f}, Recall: {recall:.4f}, F1: {f1:.4f}')
+ 
+-        if f1 < best_f1:
++        if f1 > best_f1:
+             best_f1 = f1
+             early_stopping = 0
+         else:

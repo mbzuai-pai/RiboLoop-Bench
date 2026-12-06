@@ -1,0 +1,24 @@
+# Example config for `riboloop-bench analysis folding-table`.
+# Relative paths resolve against this file's directory. Replace every placeholder before use.
+#
+# Each source is a folding summary/ directory with leaderboard.csv and archiveii_family_leaderboard.csv
+# (as `riboloop-bench folding summarize` writes them). Each point selects one model of one source.
+sources:
+  baselines: path/to/baseline-run/summary         # also carries the paper's published rows
+  my_model: path/to/my-model-run/summary
+consistency_reference: baselines   # published (source == "paper") rows must agree with this source everywhere
+highlight_source: my_model         # labels of this source are bolded
+expect_rows: 4                     # optional sanity check
+headers:                           # optional; English defaults shown
+  group: Group
+  label: Model / readout
+  run: Run
+  family_label: Model / run
+  columns: [ArchiveII, bpRNA TS0, bpRNA-new, PDB-RNA, LOFO macro]
+family_label_format: "{label} ({run})"
+family_group_prefixes: [My models]  # prefix these groups' family-table labels with the group name
+points:
+  - {group: Paper baselines, label: RNA-FM, run: published, source: baselines, model: RNA-FM}
+  - {group: Paper baselines, label: RiNALMo, run: published, source: baselines, model: RiNALMo}
+  - {group: Baselines, label: GB.RNA-650M, run: this run, source: baselines, model: GB.RNA-650M}
+  - {group: My models, label: My-RNA-LM, run: this run, source: my_model, model: My-RNA-LM}

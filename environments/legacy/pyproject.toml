@@ -1,0 +1,55 @@
+# ERNIE-RNA, HydraRNA and the original Paddle RNAErnie. Their research code needs an older stack than the main
+# environment (Fairseq's Hydra 1.0 and OmegaConf 2.0, flash-attn and mamba-ssm built for PyTorch 2.3, PaddlePaddle 2.6),
+# so they run here and write into the same output folders. The pins are the environment their numbers came from.
+#
+#   uv sync --project environments/legacy
+#   uv run --project environments/legacy riboloop-bench rnagym score --model HydraRNA ...
+#
+# Linux x86_64 with a CUDA 11.8-capable driver. The Fairseq code comes from the checkouts named by HYDRARNA_ROOT and
+# ERNIERNA_ROOT (docs/user/models.md).
+[project]
+name = "riboloop-bench-legacy"
+version = "0.1.0"
+requires-python = "==3.10.*"
+dependencies = [
+    "riboloop-bench",
+    "torch==2.3.1",
+    "transformers==4.45.2",
+    "hydra-core==1.0.7",
+    "omegaconf==2.0.6",
+    "paddlepaddle-gpu==2.6.2",  # the PyPI build is CUDA 11.8
+    "paddlenlp==2.6.1",
+    "flash-attn==2.6.1",
+    "mamba-ssm==2.2.2",
+    "bitarray",  # Fairseq's own requirements
+    "cython",
+    "sacrebleu",
+    "sentencepiece",
+    "soundfile",
+    "tensorboardx",
+    "pip",  # PaddlePaddle imports pip and setuptools at run time
+    "setuptools",
+]
+
+[tool.uv]
+package = false
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+constraint-dependencies = [
+    "antlr4-python3-runtime==4.8", "bitarray==3.12.3", "cython==0.29.37", "datasets==5.0.1", "dill==0.3.4",
+    "einops==0.8.2", "h5py==3.12.1", "huggingface-hub==0.25.2", "matplotlib==3.10.9", "multiprocess==0.70.12.2",
+    "numpy==1.24.4", "pandas==2.2.3", "pip==24.0", "protobuf==3.20.2", "pyarrow==25.0.1", "pycryptodome==4.2.0",
+    "sacrebleu==2.6.0", "safetensors==0.8.0", "scikit-learn==1.5.2", "scipy==1.14.1", "sentencepiece==0.2.2",
+    "setuptools==84.0.0", "soundfile==0.14.0", "tensorboardx==2.6.5", "tokenizers==0.20.3",
+    "typing-inspection==0.4.4",
+]
+
+[tool.uv.sources]
+riboloop-bench = { path = "../..", editable = true }
+torch = { index = "pytorch-cu118" }
+flash-attn = { url = "https://github.com/Dao-AILab/flash-attention/releases/download/v2.6.1/flash_attn-2.6.1+cu118torch2.3cxx11abiFALSE-cp310-cp310-linux_x86_64.whl" }
+mamba-ssm = { url = "https://github.com/state-spaces/mamba/releases/download/v2.2.2/mamba_ssm-2.2.2+cu118torch2.3cxx11abiFALSE-cp310-cp310-linux_x86_64.whl" }
+
+[[tool.uv.index]]
+name = "pytorch-cu118"
+url = "https://download.pytorch.org/whl/cu118"
+explicit = true

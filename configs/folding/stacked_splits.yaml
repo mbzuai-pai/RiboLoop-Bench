@@ -1,0 +1,56 @@
+schema_version: 1
+
+# Recipe of the stacked 2D split of the pooled RNA-LLM Folding data.
+# Commands: riboloop-bench splits. Guide: docs/user/benchmarks/stacked-splits.md.
+
+pool:
+  tables: [ArchiveII, bpRNA, PDB-RNA]  # released RNA-LLM Folding tables, pooled as <table>__<id>
+  cmscan_chunks: 16
+
+rfam:
+  release: "15.1"
+  family_evalue: 1.0e-5      # a cmscan hit below this links a sequence to the family
+  attach_evalue: 1.0e-3      # the best hit attaches a sequence without a linking hit if below this
+  membership_evalue: 1.0e-3  # best hits reported in the membership table must be below this
+  rescan:
+    evalue: 1.0
+    max_length: 64           # sequences shorter than this with no hit below `evalue` are rescanned with --max
+
+blast:
+  evalue: 1.0e-3             # `blast` step: E-value cutoff and hits kept per query
+  max_target_seqs: 500
+  min_coverage: 0.5          # `split` step: a hit links two sequences if it covers this much of the shorter one
+
+mmseqs:                      # the criterion that flags a test sequence; sequences it flags are linked
+  min_identity: 0.3
+  min_coverage: 0.8          # of query and target
+  sensitivity: 7.5
+  kmer: 4
+  max_seqs: 10000
+  threads: 8
+
+split:
+  train_ratio: 0.7
+  valid_ratio: 0.1           # test takes the rest
+
+motif:
+  atlas_release: "4.14"      # RNA 3D Motif Atlas, hairpin (HL) and internal loop (IL) groups
+  train_budget: 0.20         # largest share of train and valid structures dropped to hold motif groups out
+
+# Inputs that are downloaded, not committed: where the files used for the released split come from.
+resources:
+  rfam_clanin:
+    url: https://ftp.ebi.ac.uk/pub/databases/Rfam/15.1/Rfam.clanin
+  motif_atlas_hl:
+    url: http://rna.bgsu.edu/rna3dhub/motifs/release/HL/4.14/json
+  motif_atlas_il:
+    url: http://rna.bgsu.edu/rna3dhub/motifs/release/IL/4.14/json
+  rfam_cm:
+    url: https://ftp.ebi.ac.uk/pub/databases/Rfam/15.1/Rfam.cm.gz  # gunzip, then cmpress
+    models: 4227
+
+tools:
+  mmseqs2: "18"
+  infernal: "1.1.4"
+  ncbi_blast: "2.10.1"
+  bpRNA: bpRNA.pl (Danaee et al., 2018) with its Perl dependencies

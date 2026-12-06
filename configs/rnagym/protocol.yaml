@@ -1,0 +1,130 @@
+# Locked RNAGym zero-shot fitness protocol.
+#
+# Every field below is a comparability contract. Changing one invalidates the fingerprint
+# stamped into existing units, which is intentional: a protocol edit forces a new campaign
+# rather than silently mixing incomparable numbers.
+schema_version: 1
+
+upstream:
+  repository: https://github.com/MarksLab-DasLab/RNAGym
+  commit: 2828cf99316d75daaa8d832a2573cbb25bbd35fe
+  submodule_path: vendor/RNAGym
+  describe: v0.1.0-36-g2828cf9
+  paper:
+    doi: 10.1101/2025.06.16.660049
+    website: https://rnagym.org
+  source_retrieved: '2026-08-26'
+
+# Immutable inputs shipped inside the pinned checkout.
+data:
+  reference_sheet:
+    relative_path: fitness/reference_sheet_final.csv
+    rows: 70
+    bytes: 60608
+    sha256: 87584bb37fd104273c070af112b2e36dcdeddafc3c1abeced20c224094c5ad68
+
+# The variant tables are not in the checkout: they ship as one archive (relative_path is its
+# file name). `prepare` downloads and verifies it, then records a per-assay checksum lock, and
+# every unit binds to that lock.
+distribution:
+  processed_assays:
+    relative_path: fitness_processed_assays.zip
+    bytes: 22491178
+    sha256: 56a91b52bfd9537abb4b5e8f5f9bbb663fd712e95e404e26338e4aa3090e2279
+    download_url: https://marks.hms.harvard.edu/rnagym/fitness_prediction/fitness_processed_assays.zip
+
+benchmark:
+  name: rnagym_zeroshot_fitness
+  expected_assays: 70
+  rna_types: [mRNA-splicing, mRNA-coding, tRNA, Aptamer, Ribozyme]
+  metrics: [Spearman, AUC, MCC]
+  mutant_column: mutant
+  assay_score_column: DMS_score
+  score_column_template: '{alias}_score'
+  reference_sequence_column: RAW_CONSTRUCT_SEQ
+  depths: [single, multiple]
+  aggregation:
+    per_assay: unweighted mean over the assays of one RNA type
+    headline: unweighted mean of the five RNA-type means
+    depth: unweighted mean of the single and multiple means
+    note: >-
+      The headline number is a macro average over RNA types, so a three-assay type weighs
+      as much as a thirty-seven-assay type. Reproducing a published row requires this.
+  metric_conventions:
+    spearman: absolute value of the Spearman rank correlation
+    auc: max(auc, 1 - auc) with the assay binarized at its own median
+    mcc: absolute value of Matthews' correlation with both series binarized at their medians
+    note: >-
+      All three reductions are sign agnostic, so a scorer's polarity never has to be
+      reconciled and a lower-is-better score is not penalized.
+
+scoring:
+  masked_marginals:
+    site_masking: joint
+    offset: 1
+    batch_size: 64
+    log_softmax_dtype: float32
+    formula: sum over sites of log p(mutant) - log p(wild type)
+    note: >-
+      All mutated positions of one variant are masked in a single forward pass, which is
+      what the upstream masked-marginals branch does and what its CLI selects by default.
+      This is applied uniformly to every masked encoder in the matrix.
+    comparability_with_published_rows: >-
+      This estimator does not reproduce the published RNAGym rows for the masked baselines,
+      and that was established rather than assumed. Running this repository's metric code
+      over RNAGym's released per-variant predictions reproduces the published leaderboard to
+      three decimals for all eight baselines, so the metric, the aggregation, and the
+      70-assay set are identical and the estimator is the only remaining difference. The
+      published table mixes estimators: wt-marginals for RNA-FM and RNAErnie, per-position
+      masking of the mutated sequence for RiNALMo, autoregressive for Evo 2. Use this suite
+      for one estimator applied uniformly to every model; use configs/rnagym/suites/aligned.yaml
+      for rows that may be set beside the published table.
+    estimator_effect_size: >-
+      Large enough that the choice cannot be treated as a detail. On the same RNA-FM
+      checkpoint and the same variants, wt-marginals scores 0.217 and masked marginals
+      0.167. Masking removes the context at every mutated site at once, and 95.9% of this
+      benchmark's variants are multi-site.
+  wt_marginals:
+    site_masking: none
+    offset: 1
+    formula: sum over sites of log p(mutant) - log p(wild type)
+    note: >-
+      One unmasked forward pass on the wild-type window serves every variant that fits in it,
+      so an assay inside the model's budget costs a single pass rather than one per variant.
+      This is the estimator RNAGym's released RNA-FM and RNAErnie predictions used.
+    purpose: >-
+      Reported as an estimator-robustness check beside the masked protocol, not as a
+      replacement. Masking removes the context at a mutated site, and the two estimators
+      therefore diverge most on multi-site variants, which are 95.9% of this benchmark. A
+      conclusion that survives both is about the model; one that does not is about the
+      estimator.
+
+  autoregressive_mean_loglik:
+    alphabet: dna
+    prepend_bos: true
+    trim_bos: true
+    reduction: mean per-token log probability
+    batch_size: 8
+    length_grouped_batches: true
+    note: >-
+      A padded batch would corrupt a per-token mean, so variants are grouped by exact
+      length before batching.
+
+sequence_handling:
+  wild_type_source: RAW_CONSTRUCT_SEQ
+  fold_thymine_to_uracil: true
+  non_aucg_replacement: 'N'
+  mutant_normalization: upper, T to U, N to -, strip
+  windowing:
+    rule: >-
+      A sequence within the model's nucleotide budget is submitted whole. A longer sequence
+      is cut to a window of exactly the budget, centred on the midpoint of the variant's
+      mutated positions and clamped to the 3' end.
+    budget_source: per-model nucleotide_limit
+    assays_exceeding_1022_nt: 14
+    longest_assay_nt: 5592
+    note: >-
+      Fourteen mRNA-coding assays exceed the 1022-nucleotide budget of a 1024-position
+      encoder, so a short-context model is windowed on those assays while a long-context
+      model is not. Every unit records its windowed-variant count so the difference stays
+      visible in the table rather than hidden in an average.

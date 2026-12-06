@@ -1,0 +1,180 @@
+# Model cards: every benchmark gets its models from this file. Commands take `--model <alias>`;
+# benchmark registries (configs/rnagym/models.yaml, configs/rnatype/protocol.yaml,
+# configs/folding/benchmark.yaml) name a card with `card: <alias>` and override only its
+# operating point (nucleotide_limit, dtype, inference_k).
+#
+# Keys (see riboloop_bench.models.cards.ModelCard):
+#   alias             name used for outputs, caches and tables
+#   family            adapter family; `masked_lm` loads any Hugging Face AutoModelForMaskedLM
+#                     whose tokenizer maps one nucleotide to one token
+#   source            Hugging Face repository, or a checkpoint file name for local weights
+#   nucleotide_limit  longest input the benchmarks give the model; longer RNAs are cropped
+#                     or windowed as each benchmark documents
+#   alphabet          rna, or dna for models trained with T (U is folded to T)
+#   path_env          optional environment variable naming a local snapshot or checkpoint;
+#                     `--model-path` sets it for one run
+#   revision, dtype, inference_k (RiboLoop loop count), parameters, notes
+#
+# To add a model, append a card (or keep your own file and pass `--models-file`).
+schema_version: 1
+
+models:
+  # RiboLoop: Alpha models loop one shared block K times; Beta models loop a multi-block Core.
+  - alias: 10M-Alpha
+    family: masked_lm
+    source: mbzuai-pai-lab/RiboLoop-FM-10M-Alpha-Base
+    revision: 34277cf309f7427a928a642f816e6e9367040cb6
+    path_env: RIBOLOOP_10M_MODEL_PATH
+    nucleotide_limit: 1022
+    inference_k: 12
+    parameters: 9423961
+  - alias: 100M-Alpha
+    family: masked_lm
+    source: mbzuai-pai-lab/RiboLoop-FM-100M-Alpha-Base
+    revision: a7371b39f444dce996940801c5fc9c5b0658c8ce
+    path_env: RIBOLOOP_100M_MODEL_PATH
+    nucleotide_limit: 1022
+    inference_k: 8
+    parameters: 99502233
+  - alias: 33M-Beta
+    family: masked_lm
+    source: mbzuai-pai-lab/RiboLoop-FM-33M-Beta-Base
+    revision: 027c95a26ab0c7f5b9433fb18f8b841288f2a1c5
+    path_env: RIBOLOOP_33M_BETA_MODEL_PATH
+    nucleotide_limit: 1022
+    parameters: 33691161
+    notes: Runs its configured 5 Core loops; set inference_k to change them.
+  - alias: 160M-Beta
+    family: masked_lm
+    source: mbzuai-pai-lab/RiboLoop-FM-160M-Beta-Base
+    revision: 8f1f8d933296b04e9afc5404c5b99483b61fe2ec
+    path_env: RIBOLOOP_160M_BETA_MODEL_PATH
+    nucleotide_limit: 1022
+    parameters: 158454297
+    notes: Runs its configured 5 Core loops; set inference_k to change them.
+
+  # Public baselines.
+  - alias: RNA-FM
+    family: rnafm_native
+    source: RNA-FM_pretrained.pth
+    path_env: RNAFM_CHECKPOINT
+    nucleotide_limit: 1022
+    parameters: 99000000
+    notes: Original release through the `fm` package (rna-fm).
+  - alias: RNAErnie
+    family: rnaernie_native
+    source: RNAErnie
+    path_env: RNAERNIE_NATIVE_SNAPSHOT
+    nucleotide_limit: 510
+    alphabet: dna
+    parameters: 86100000
+    notes: Original Paddle checkpoint; needs the Paddle environment.
+  - alias: ERNIE-RNA
+    family: ernierna
+    source: ERNIE-RNA_pretrain.pt
+    path_env: ERNIE_RNA_CHECKPOINT
+    nucleotide_limit: 1022
+    parameters: 86261114
+    notes: Fairseq checkpoint; needs ERNIERNA_ROOT and HYDRARNA_ROOT (Fairseq environment).
+  - alias: RiNALMo
+    family: rinalmo
+    source: rinalmo_giga_pretrained.pt
+    path_env: RINALMO_CHECKPOINT
+    nucleotide_limit: 1022
+    alphabet: dna
+    parameters: 650901793
+  - alias: GB.RNA-1.6B
+    family: rnabert
+    source: genbio-ai/GB.RNA-1.6B
+    path_env: GBRNA_1_6B_SNAPSHOT
+    nucleotide_limit: 1022
+    alphabet: dna
+    parameters: 1600000000
+    notes: Vendored source (RIBOSPAN_FM_MODEL_SRC or vendor/RIBOSPAN-FM).
+  - alias: HydraRNA
+    family: hydrarna
+    source: HydraRNA_model.pt
+    path_env: HYDRARNA_CHECKPOINT
+    nucleotide_limit: 1022
+    alphabet: dna
+    parameters: 84176852
+    notes: Fairseq checkpoint; needs HYDRARNA_ROOT (Fairseq environment).
+  - alias: RIBOSPAN-10K-15
+    family: ribospan
+    source: SII-GAIR-NLP/RIBOSPAN-10K-15
+    path_env: RIBOSPAN_10K_15_SNAPSHOT
+    nucleotide_limit: 1022
+    alphabet: dna
+    parameters: 1610000000
+    notes: Trained on up to 10,240 nt; the embedding benchmarks use 1,022 for comparability.
+  - alias: structRFM
+    family: masked_lm
+    source: heqin-zhu/structRFM
+    revision: 5fca714bd82815c65a83d12d008a7b217ae57224
+    path_env: STRUCTRFM_SNAPSHOT
+    nucleotide_limit: 512
+    add_boundary_tokens: true
+    parameters: 86052106
+    notes: Structure-guided BERT masked LM (Zhu et al., 2025; MIT); 514 learned positions, so 512 nt.
+
+  # Further models used by RNAGym, RNA-LLM Folding or RNA-Type registries (`card: <alias>` there).
+  - alias: RNAErnie-multimolecule
+    family: masked_lm
+    source: multimolecule/rnaernie
+    path_env: RNAERNIE_SNAPSHOT
+    nucleotide_limit: 511
+    parameters: 86060000
+    notes: The multimolecule port (AGPL-3.0; own environment, transformers 5); RNAErnie is the original Paddle release.
+  - alias: AIDO.RNA-1.6B-CDS
+    family: rnabert
+    source: genbio-ai/AIDO.RNA-1.6B-CDS
+    path_env: AIDO_RNA_CDS_SNAPSHOT
+    nucleotide_limit: 1022
+    alphabet: dna
+    parameters: 1611600000
+  - alias: GB.RNA-650M
+    family: rnabert
+    source: genbio-ai/GB.RNA-650M
+    path_env: GBRNA_650M_SNAPSHOT
+    nucleotide_limit: 1022
+    alphabet: dna
+    parameters: 650000000
+  - alias: RIBOSPAN-1K-15
+    family: ribospan
+    source: SII-GAIR-NLP/RIBOSPAN-1K-15
+    path_env: RIBOSPAN_1K_15_SNAPSHOT
+    nucleotide_limit: 1022
+    alphabet: dna
+    parameters: 1610000000
+  - alias: RIBOSPAN-1K-40
+    family: ribospan
+    source: SII-GAIR-NLP/RIBOSPAN-1K-40
+    path_env: RIBOSPAN_1K_40_SNAPSHOT
+    nucleotide_limit: 1022
+    alphabet: dna
+    parameters: 1610000000
+  - alias: Evo2-7B
+    family: evo2
+    source: arcinstitute/evo2_7b
+    path_env: EVO2_7B_CHECKPOINT
+    nucleotide_limit: 8192
+    alphabet: dna
+    dtype: bfloat16
+    parameters: 7000000000
+    notes: Causal DNA model; RNAGym autoregressive estimator only (no embeddings).
+  - alias: Evo2-7B-262K
+    family: evo2
+    source: arcinstitute/evo2_7b_262k
+    path_env: EVO2_7B_262K_CHECKPOINT
+    nucleotide_limit: 8192
+    alphabet: dna
+    dtype: bfloat16
+    parameters: 7000000000
+  - alias: Evo2-7B-Base
+    family: evo2
+    source: arcinstitute/evo2_7b_base
+    path_env: EVO2_7B_BASE_CHECKPOINT
+    nucleotide_limit: 8192
+    alphabet: dna
+    dtype: bfloat16
+    parameters: 7000000000

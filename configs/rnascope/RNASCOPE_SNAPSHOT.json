@@ -1,0 +1,1252 @@
+{
+  "files": [
+    {
+      "path": "LoadingData/__init__.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "44a9810aecb9380f32ac1abc1c5ec735489c80051bd14b8b162a8d7bddbf2206",
+      "size": 715,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "LoadingData/dataset.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "64da369caf0a915860c4e3429e2c7810312aaa74851d57bd7f274f7e4fd0254e",
+      "size": 35343,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "README.md",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "414c218c2ba82417e66cc66b88d0cd9ae7f42e2bc7d349322e80c16ab4c64efc",
+      "size": 3523,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "configs/function_mrna_coding_potential.yaml",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "5d9905c378e8d358eaea4dbf58d835c4dff9a126f898570ad733d297f7e91074",
+      "size": 773,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "configs/function_mrna_ribosome_loading.yaml",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "28608b76e9744764a786b76707816f9986b3588b54d2ec08e80be63e98094361",
+      "size": 773,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "configs/function_mrna_subcellular_localization.yaml",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "a6496386656f5b290fcb967b92a49720dcda6f743e5be1952da436ac9481aace",
+      "size": 781,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "configs/function_ncrna_category_calssification.yaml",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "a46ef2f12761ab82a4a5889963fcc8149ed6379b1536d2ae860a333b0ed8d6c3",
+      "size": 808,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "configs/function_ncrna_grna_efficiency.yaml",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "fb29a7e2fafcf0f61cea60677834298f71c3800a3ff589947f0ed23217e0c217",
+      "size": 771,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "configs/function_ncrna_microRNA_subcellular_localization.yaml",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "f9155e8da33cd9bcc62f75a09190f01adca8e0650925daf904dda0d0d2e4c0d4",
+      "size": 792,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "configs/function_premrna_pas.yaml",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "949f3bdb342aa8e6722131b00ad3333333220e792caabe1a977299647319016d",
+      "size": 786,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "configs/function_premrna_splicing_event.yaml",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "47e25976cb50548d4ef150ed1eb7d4adba94448e90116e3d7abc25020a274038",
+      "size": 770,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "configs/function_premrna_splicing_site.yaml",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "ff7bef184dadc32278bd3a47e9d4fc4d68e65284ee2798edff5fc9dfab91e7b3",
+      "size": 776,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "configs/interaction_binary_binding.yaml",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "42d38be15b8dfe25a500e21424a52aaeaa64f837e494fe1a4aa10e2a7628e894",
+      "size": 778,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "configs/interaction_binding_affinity.yaml",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "79b1f8984221009a5d5dc104328e3a6e8547f1c275d8b46c6cfaa3a7ab84dbd9",
+      "size": 772,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "configs/interaction_systematic_binding.yaml",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "ed2c7df7d74d808d67550a6e4be9a40fb8ee3f2cfca03d3049def63c11a11e06",
+      "size": 822,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "configs/structure_chemical_reactivity.yaml",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "7c76400825f2f67a3e7403152a4c9d3a1104c60cd44d69ea003a8f3c71568b14",
+      "size": 777,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "configs/structure_contact_map.yaml",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "7fc5b64579c11904867594c58f9d695c297ce7f86c03c3084520b09d63b23043",
+      "size": 899,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "configs/structure_second_structure.yaml",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "93585fdb4fedb759215547737db59414cbc7a833968f5279293aa61ef72e2761",
+      "size": 2761,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "dataset/__init__.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/3UTRBERT/config.json",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "f3177a3354d163b120974e203245e5fe78c4f38c76e4d3334b8adaaf5ec34fc6",
+      "size": 1108,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/3UTRBERT/special_tokens_map.json",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+      "size": 112,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/3UTRBERT/tokenizer_config.json",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "ec70da9a619641c3b56e62cb949b8a07f2fdafdb8389b2c72649fb235a5580b3",
+      "size": 40,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/3UTRBERT/vocab.txt",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "ad559eeecdffde808141184b9ea77f9f71597e11224fc33355d0ca380dd90bb0",
+      "size": 287,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/DNABERT2/bert_layers.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "b67badfb0479166881a88d49ea851faef77766a5f814997d4f7c48657a31b82c",
+      "size": 40750,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/DNABERT2/bert_padding.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "44d1c68afb1f585fdc66c150d4c60f1ed44a89c006abc57d50531d71940d7421",
+      "size": 6099,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/DNABERT2/config.json",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "11aa0652a79ba2caa976eb52d151196d2d74276e5076f444d0bcbdba19642c18",
+      "size": 862,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/DNABERT2/configuration_bert.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "d030166bd279ca81e9d2304eaff9419171f2f8c69ab419e7cd37873b72f47a22",
+      "size": 1017,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/DNABERT2/flash_attn_triton.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "568d1ac3beca0b5e1df528a1f136aa19b6489a616fcf3784f33336a50bb1de81",
+      "size": 42737,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/DNABERT2/generation_config.json",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "c993e393c12525ea015019130f83c90502efaa6de8d019e94856555614d9fae3",
+      "size": 90,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/DNABERT2/tokenizer.json",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "5d178e8ce2ba55df97fff197f4b30f40133b95d7096be398c2df6b526c5d8cd3",
+      "size": 167908,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/DNABERT2/tokenizer_config.json",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "f9d18c81f4dd9dd7db02e9f27cc1203228147d890bfce9167c3af6465ff5b769",
+      "size": 158,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/HyenaDNA/config.json",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "12aa35ed9e23e8d1553842fe34c31d537b743727de91c1527e8fa224e6f37f80",
+      "size": 961,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/HyenaDNA/configuration_hyena.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "29cb6cae67f5010e279d67349e688663043f0bd6791a09c36d96da8cac3668a6",
+      "size": 3093,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/HyenaDNA/modeling_hyena.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "826fba7ae06ad6a98a0b0f40eb1e56b357cd0c176d11226da036bf1b6855aa38",
+      "size": 22686,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/HyenaDNA/special_tokens_map.json",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "026831cec9f2ac5e501aa9d3a8b3a93c021aebe55813574c493e40b49ad28582",
+      "size": 971,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/HyenaDNA/tokenization_hyena.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "04bf915b0ee38da93d38747cf4b6be709fb0043c5f756af15dcc5e33d10e9758",
+      "size": 4075,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/HyenaDNA/tokenizer_config.json",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "7ceea744a19e155f056818b05e80195093ade809614964d8016ce2505c1485d4",
+      "size": 1483,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/NT/config.json",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "715b4de1c0a3c36ee417cde99640876e024c25afe50c85427ea0317559350cdb",
+      "size": 706,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/NT/special_tokens_map.json",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "d6dc30bf018166daab248b0abf7efda6fd1b1e0a2d1bee5b31b23db2ebdaee77",
+      "size": 101,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/NT/tokenizer_config.json",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "e516a38aaf16ce0e84ce178e5f23b98f8b9993bea1a0e2166326efb4e8440214",
+      "size": 129,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/NT/vocab.txt",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "f1b544e27897936b50bbd925850fa8a08b421c33bb9c26e3711c140c061d0d4c",
+      "size": 28718,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/RNABERT/RNA_bert_config.json",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "f97799857a2a035b1fcd07e4ac33522cb937050a0780c36fd728db68bef5e015",
+      "size": 452,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/RNABERT/__init__.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "94eea039f9d99cc8cd19c90b1d7366072ffbcd2a437584249201991c95f35de4",
+      "size": 21,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/RNABERT/dataload.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "6f4046d142f1fa07c5aa40b0dcbd8a4450ef18fc0bc7d96482e44ed284dc4c99",
+      "size": 18984,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/RNABERT/utils/bert.py",
+      "reason": "inactive private path redacted",
+      "reported_sha_matches_git_blob": null,
+      "sha256": "817cf3040d0e1642a6ba817fb394cb3c979de81fff68902a7f464267616e74ed",
+      "size": 22380,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/RNABERT/weight/bert_mul_2.pth",
+      "reason": "pretrained model artifact",
+      "reported_sha_matches_git_blob": null,
+      "sha256": null,
+      "size": 2084567,
+      "status": "excluded",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/SpliceBERT/config.json",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "51ea51e42951f18cc1d3455d7111fe0a41cebad476ba8314afc161a0e956303e",
+      "size": 685,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/SpliceBERT/pytorch_model.bin",
+      "reason": "pretrained model artifact",
+      "reported_sha_matches_git_blob": null,
+      "sha256": null,
+      "size": 78883755,
+      "status": "excluded",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/SpliceBERT/special_tokens_map.json",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+      "size": 125,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/SpliceBERT/splicebert_model.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "13631a9ddad1fb7c90451df1007f17f8808531b9240f2df73252a527c146df4b",
+      "size": 54693,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/SpliceBERT/tokenizer.json",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "b380c8c93ba20313c0c0239b8c70f0c67253028ca76cfda4f55b46049abe4fa3",
+      "size": 2792,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/SpliceBERT/tokenizer_config.json",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "a8f9a3828553689c1cb215689fc82af7551c1bb6ba642606612e834fda0c607c",
+      "size": 457,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/SpliceBERT/vocab.txt",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "ba67bacb61d3de7d57e11e04ba59020a2cc67dbedbd9ae65715117b9fd4f30bc",
+      "size": 41,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/__init__.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "7afbcfc8c7c3a0512fffbca10982a27397760c4c3708ebbbf8460b5bbd6a65fa",
+      "size": 20,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/esm/._.DS_Store",
+      "reason": "operating-system metadata",
+      "reported_sha_matches_git_blob": null,
+      "sha256": null,
+      "size": 4096,
+      "status": "excluded",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/esm/._multihead_attention.py",
+      "reason": "operating-system metadata",
+      "reported_sha_matches_git_blob": null,
+      "sha256": null,
+      "size": 4096,
+      "status": "excluded",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/esm/._pretrained.py",
+      "reason": "operating-system metadata",
+      "reported_sha_matches_git_blob": null,
+      "sha256": null,
+      "size": 4096,
+      "status": "excluded",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/esm/ESM2_1.4_five_species_TrainLossMin_6layers_16heads_128embedsize_4096batchToks.pkl",
+      "reason": "pretrained model artifact",
+      "reported_sha_matches_git_blob": null,
+      "sha256": null,
+      "size": 4870049,
+      "status": "excluded",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/esm/__init__.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "472f6fa6276a8b1c99d341a839cfd623d046f60feb789341c81730c674f4e068",
+      "size": 711,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/esm/axial_attention.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "2b1433abe19a4821346f4715271dacfbea1435e95c6f2e335812e5af41087180",
+      "size": 8527,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/esm/constants.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "c1cf30243cd77ee38a45f81917259caf488c5938969a4ae6f3318544f187b3fd",
+      "size": 421,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/esm/data.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "d28148d08ebad0652173166b0752ffc63289a2c979a878edb709ae0196d0f1a3",
+      "size": 18818,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/esm/data_supervised.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "66503707c76e7a3a7f5851fdb658b0b3de05665fc9112143a12932149ee7ffa7",
+      "size": 18822,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/esm/model/._esm2_secondarystructure.py",
+      "reason": "operating-system metadata",
+      "reported_sha_matches_git_blob": null,
+      "sha256": null,
+      "size": 4096,
+      "status": "excluded",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/esm/model/__init__.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "7afbcfc8c7c3a0512fffbca10982a27397760c4c3708ebbbf8460b5bbd6a65fa",
+      "size": 20,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/esm/model/esm1.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "725c4002f1ad731286057d9d2c05f53a8f216026d690ee477457985988337d6e",
+      "size": 7459,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/esm/model/esm2.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "2805ad4d11218b4027ed7510a5280e4bb521ea4c30b568c3a54411d5ed427396",
+      "size": 5793,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/esm/model/esm2_only_secondarystructure.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "28a961bdd6e917321710e65257d6573b94b0e9fdcf1e2ba97f8fd9fe33fc7c39",
+      "size": 6848,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/esm/model/esm2_secondarystructure.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "c823745bbc74a43359dd8d73498fe56dc8b3ef611d0d7151b30d0424f6483a67",
+      "size": 7507,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/esm/model/esm2_supervised.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "6584638193d4118ea6b484fdee1c4ff6c5cfb4e6f82c9cc759dee1703654f997",
+      "size": 6643,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/esm/model/msa_transformer.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "a7c03d20e3f94a049b5f53b5db95f5b9b1ef3762b151e61b2bee19f431a07328",
+      "size": 8203,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/esm/modules.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "52c0764374e53c2c0c0b03f53e2f0949a42613d55e5a912dd1072a91189a460f",
+      "size": 14118,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/esm/multihead_attention.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "a14601490c60f6b701b3659a02acc19a67723564d425a381b1d1096a30f6e131",
+      "size": 20327,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/esm/pretrained.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "79b6e3437985dec0a5cb79b78d63124074ba56a23262a70cc3344d8e6f618949",
+      "size": 14071,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/esm/rotary_embedding.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "8e39963efefcc64b9a8bd88c5ea210b5924b55dc64c215262067a16e0e0463c6",
+      "size": 2718,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/esm/version.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "f9d6749e95189819e770a161e5688617e3e573f28c1cc06b3c82e9cbb85b2440",
+      "size": 196,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/fm/__init__.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "3c41e411d6971e74c6cccdc720f397ce36aae3f931902c2f112a9743e3034eff",
+      "size": 392,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/fm/axial_attention.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "f46723e906e974201182019a1890dbdd5ec69450034042cadfc7f40a9e29142e",
+      "size": 8573,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/fm/constants.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "c31d449f0150d9fa45a04555af6a191c133729235b22520feed8d2a33bbe2e9c",
+      "size": 461,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/fm/data.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "80440dfa190e1eb256c6a468dc3985a7a3e99c0fee887428349e5bc5d001c244",
+      "size": 13864,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/fm/model.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "aa1af42cc401d5b1c74d16054cdf6a44e09af9d47ea6c98567db2899600dc1ff",
+      "size": 16790,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/fm/modules.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "c699f13d3408685517a799c53849a7a433f5285fd50f105cb960d22fc12872c5",
+      "size": 13664,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/fm/multihead_attention.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "e24ae77793d7bfc660a294f010165e37ff000e3c931b8b91dd0c523f51a1d19d",
+      "size": 20243,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/fm/pretrained.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "deaeecda517f884405079578601361091297c63be85da18949a9a31c3e9a1144",
+      "size": 7832,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/fm/version.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "ec11379de216353a47cb5c1cf68b1a8374308f5038b1511486e8526b2d13f536",
+      "size": 196,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/pLMs.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "432e93588a3e9b4adb456090e8ec430ddfb0438f0f68114a6d2eb36f6b8f22cc",
+      "size": 4613,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/rinalmo/__init__.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "fbbf444894fefc581aa47abef286f97f4d34a51fd512d1ea3560cf00c8ea012d",
+      "size": 101,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/rinalmo/config.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "ec6cad89e85161f15d2e1d2b7a1582a7fd7bef650c26656fd5a7278134952b55",
+      "size": 4009,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/rinalmo/data/alphabet.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "78f4b7f231ac3fc0e0f603ae362e012649883ffafce7925afd173a67ec55b97b",
+      "size": 1641,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/rinalmo/data/constants.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "9fca2307b626465a3dcb65ec771b1f0413f404652b2f996a65e39f487c9ff1bc",
+      "size": 478,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/rinalmo/data/downstream/ribosome_loading/datamodule.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "e3745374b508d248f155879182105abcfabcfe752ce42897c532c68492ca048c",
+      "size": 2265,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/rinalmo/data/downstream/ribosome_loading/dataset.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "c9809fface0d78142a2b93ecc0d5559b07668de73b6c3d2b01efcd14720ee949",
+      "size": 2933,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/rinalmo/data/downstream/secondary_structure/datamodule.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "c00b8cabb6ad96bdbaaf31bef6a7d161092fe0ee5c5f5511f3431d18558c5617",
+      "size": 4059,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/rinalmo/data/downstream/secondary_structure/dataset.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "d45048738de614b820f46c2915cf1939e2dbcfa3a8536b10cee01468650a1051",
+      "size": 1369,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/rinalmo/data/downstream/splice_site_prediction/datamodule.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "ed74ca5269dedfde8c10ca365c7337edea1d083a84ab6167a670c7e7d8ecbab7",
+      "size": 2785,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/rinalmo/data/downstream/splice_site_prediction/dataset.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "f8f10343191427bb679eea4841e60661c280c4d304677941871f778fd4005bbb",
+      "size": 1805,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/rinalmo/model/attention.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "e23d36df185f154c2935e739d38ac7230b82ef7482a8db92a58f1a72d8a1902c",
+      "size": 9110,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/rinalmo/model/downstream.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "f25f089b9d0dbbbf90acd3275071b322b0414b79b28e37fc1b66dbfe30c51db4",
+      "size": 5413,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/rinalmo/model/model.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "968fdea206848adb0ce641f0a677c57b4f0162d87aaa78a44265ad73e4b04625",
+      "size": 1492,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/rinalmo/model/modules.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "897a1d01d32ec19b856705e60f2ab8121cdf7c6cc4ecf2b9247e9e9d8712a1a6",
+      "size": 5573,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/rinalmo/model/rope.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "07701affc2b3eda20e61742c749f2c08a1c3006cb2d40e9ae02a58b7d45be698",
+      "size": 1501,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/rinalmo/pretrained.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "6ee7e33c7f0392073ecd5cf43765492d2be44683238e8e4d3ecdef8fe1dc2836",
+      "size": 1262,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/rinalmo/resources/model2gdisk.json",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "f85eb4289de3e66ff28f617d0830f256ba8ee0a1c4e2c0fa10eefa6e2184453b",
+      "size": 54,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/rinalmo/resources/remote_data.json",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "ef26639a63f2deecb2b509ac0bcec8f676cbbe6da250ae2056ed5d32da6be62f",
+      "size": 1135,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/rinalmo/utils/download.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "bdb6c0366bc25e661b902b78b4689d627f175ab2c7c1f39f6df2b8299d22b475",
+      "size": 10969,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/rinalmo/utils/finetune_callback.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "3aa671e64cf41b33afd4d151b4162f964fd1656d79e4fe7e12c6dd48938acd01",
+      "size": 2193,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/rinalmo/utils/scaler.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "56a74f2ed55eb87c605f05f625a2d6b422371ce9f75fc1408fac6a6186f0ad5b",
+      "size": 997,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/rinalmo/utils/sec_struct.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "75c971655e9a12cbbe18d3f75b8377303d0acc1795fab0f0253721ec14b750d0",
+      "size": 7385,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "language_models/rinalmo/utils/splice_site_metrics.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "05dfaeae240707dad3957e0dcc776135141d874da4c1d38a0f9869aa5c4c60bf",
+      "size": 534,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "modules/__init__.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "b4ca70c5e3c0aa088c4796c80bae05999f8fec5619ed4ba9bd0043e3b7df50da",
+      "size": 747,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "modules/base.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "a64155f4c752786ed23f7f095ecc73108fa4a48df97981de9abdcd45f4320b12",
+      "size": 9605,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "modules/function_task_multiclass_classification.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "c694bce4444a2ad258bd42a5f73828826843a355f8c55ceb514a1d62db80e378",
+      "size": 2274,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "modules/function_task_multilabel_classification.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "d92b3e67dd9b082bf33a7889667bc7a11dc908ca4653a6e98cf178d04adb33ca",
+      "size": 2462,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "modules/function_task_multilabel_classification_without_logits.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "475465e434e21518b52bed93c646902e664a4556c0476d70609743476ff57349",
+      "size": 2375,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "modules/function_task_regression.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "a8f709af094e899e8c3cc08a08605375837b08fa5a124978a5e87c20e41f5333",
+      "size": 2331,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "modules/interaction_task_binary_binding.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "dde1f83e81cf1752e227b49bc6461496d20854810b1575f4ba21d7674c56714d",
+      "size": 2252,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "modules/interaction_task_binding_affinity.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "e532b1ae7a8a92701605fb1ea9a0f7a68825d2ca0e903dadc337fb8b292f56f3",
+      "size": 2397,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "modules/interaction_task_systematic_binding.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "d806482b0f2a71af8a07f30b9451f27c86e44d9c6fd3a16dfd262662e4a66def",
+      "size": 2256,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "modules/structure_task_chemical_reactivity.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "09a22da741b4d8fcab590af24ab8a90e82cee96e3c04aae3e26ea06ab9113cf7",
+      "size": 3801,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "modules/structure_task_contact_map.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "b43994aeef3895aa7ea4cef2191ac2baabf71af7c401444a086f46c827e9d421",
+      "size": 8920,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "modules/structure_task_second_structure.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "c70345e617466cb83320ff6efc2a9b48b50b9b0400e7ed73e05052008192255d",
+      "size": 2560,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "scripts/__init__.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "7f36b4cd27534b76d7611922ded8d6efd602ad6cde892eb6a4fc612829cb75ff",
+      "size": 1118,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "scripts/function_mrna_coding_potential.py",
+      "reason": "local patch: maximize validation accuracy; local patch: best/latest checkpoint and epoch resume",
+      "reported_sha_matches_git_blob": null,
+      "sha256": "4407109e4a4728030a86beef230f629a5ce4c347820075ac45168848d3ea1edb",
+      "size": 17434,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "scripts/function_mrna_ribosome_loading.py",
+      "reason": "local patch: maximize validation R2; local patch: best/latest checkpoint and epoch resume",
+      "reported_sha_matches_git_blob": null,
+      "sha256": "7acb85db5a03d882e0e49f23dd7f0bb56c3d450fa6f11daa484f5c40068bb61f",
+      "size": 7594,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "scripts/function_mrna_subcellular_localization.py",
+      "reason": "local patch: maximize validation F1; local patch: preserve multilabel test predictions; local patch: best/latest checkpoint and epoch resume",
+      "reported_sha_matches_git_blob": null,
+      "sha256": "f2eebc5accf21e4cd7fc93ba9d1035741decf6938b2ebe3dc5a6896e54f05100",
+      "size": 8601,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "scripts/function_ncrna_category_classification.py",
+      "reason": "local patch: use released validation split name; local patch: maximize validation accuracy; local patch: best/latest checkpoint and epoch resume",
+      "reported_sha_matches_git_blob": null,
+      "sha256": "cad72bfdbb59d8136ee8d10524f4a5572856f2317fb6174cac467c4bd9ed77cf",
+      "size": 8911,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "scripts/function_ncrna_grna.py",
+      "reason": "local patch: best/latest checkpoint and epoch resume",
+      "reported_sha_matches_git_blob": null,
+      "sha256": "d405f5799139a78278189260863f38a93d121c62089caf829f63ef2950c7c828",
+      "size": 13815,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "scripts/function_ncrna_macrorna_subcellular_localization.py",
+      "reason": "local patch: maximize validation subset accuracy; local patch: best/latest checkpoint and epoch resume",
+      "reported_sha_matches_git_blob": null,
+      "sha256": "dbac1c8b7d4186eda92c1e327a935be2713bfd334fc52a24aefc856a8fff128e",
+      "size": 8647,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "scripts/function_premrna_pas.py",
+      "reason": "local patch: maximize validation accuracy; local patch: best/latest checkpoint and epoch resume",
+      "reported_sha_matches_git_blob": null,
+      "sha256": "58784d45661d7fa7e1e4362025def6786b99cfb85db5834c93a1d50045128f2c",
+      "size": 13247,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "scripts/function_premrna_splicing_event.py",
+      "reason": "local patch: maximize validation F1; local patch: best/latest checkpoint and epoch resume",
+      "reported_sha_matches_git_blob": null,
+      "sha256": "35e72d5aaf5b9606a9d28c1945b2c9c02efeebe146a8b8d877e9e669cd487a7b",
+      "size": 13254,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "scripts/function_premrna_splicing_site.py",
+      "reason": "local patch: maximize validation accuracy; local patch: best/latest checkpoint and epoch resume",
+      "reported_sha_matches_git_blob": null,
+      "sha256": "40b22ff0b6227d4d62ee94dac0fb3b68feb47a34fb7e13d64ccd90c18fcb21db",
+      "size": 13350,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "scripts/interaction_binary_binding.py",
+      "reason": "local patch: maximize validation F1; local patch: best/latest checkpoint and epoch resume",
+      "reported_sha_matches_git_blob": null,
+      "sha256": "75eae9e511f3002f3805c5de9787f730583c6383d1e2653b1d0b834caecc18e2",
+      "size": 8849,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "scripts/interaction_binding_affinity.py",
+      "reason": "local patch: best/latest checkpoint and epoch resume",
+      "reported_sha_matches_git_blob": null,
+      "sha256": "016c1c931608f829047196731df142c21259f10b8bd753c8906ed9213f622fe4",
+      "size": 7628,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "scripts/interaction_systematic_binding.py",
+      "reason": "local patch: maximize validation F1; local patch: best/latest checkpoint and epoch resume",
+      "reported_sha_matches_git_blob": null,
+      "sha256": "7f9bf49f0c3a89101acf93eb950fd89b06302ba5804d8e2d382236e5cd5288ea",
+      "size": 8877,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "scripts/structure_chemical_reactivity.py",
+      "reason": "local patch: best/latest checkpoint and epoch resume",
+      "reported_sha_matches_git_blob": null,
+      "sha256": "349a7c59611ee8e3b14fe451f130586fb12e19ec2589e8685e8ab5e0a5fe2e58",
+      "size": 8727,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "scripts/structure_contact_map.py",
+      "reason": "local patch: best/latest checkpoint and epoch resume",
+      "reported_sha_matches_git_blob": null,
+      "sha256": "ae203fec6d5985fead0bdb4bbf80eaa4bee6cdb961a2431596732cdd31976abd",
+      "size": 7934,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "scripts/structure_second_structure.py",
+      "reason": "local patch: best/latest checkpoint and epoch resume",
+      "reported_sha_matches_git_blob": null,
+      "sha256": "b8201ba5a8eeed847f92147363a0e4d81e72473f31c217a21b299b9d3da45e82",
+      "size": 12958,
+      "status": "vendored",
+      "upstream_blob": ""
+    },
+    {
+      "path": "train.py",
+      "reason": null,
+      "reported_sha_matches_git_blob": null,
+      "sha256": "bb52d733de529dd0c73631fbb7bfc5d7eb54857423e830f7fe6272a618d278d4",
+      "size": 4014,
+      "status": "vendored",
+      "upstream_blob": ""
+    }
+  ],
+  "retrieved_at": "2026-10-12T17:24:02.647143+00:00",
+  "schema_version": 1,
+  "snapshot_id": "sha256:8d63aa7f3cbd0aa332bdcc0f52fec9d8900a352aef7bb39131e9f04f1d323f4f",
+  "source": "https://anonymous.4open.science/r/RNAscope",
+  "source_archive": "RNAscope.zip",
+  "source_archive_sha256": "0b4896fb6dc7219f8387e372cb4449efde8ab7ac01b4215bd600ad2cc6ebc8c2"
+}

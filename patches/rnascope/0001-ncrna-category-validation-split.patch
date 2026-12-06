@@ -1,0 +1,5 @@
+--- a/scripts/function_ncrna_category_classification.py
++++ b/scripts/function_ncrna_category_classification.py
+@@ -44 +44 @@ def training_ncrna_category(args):
+-    eval_data = ncRNA_Category_Classification(data_path=args.task.data_path, model_name=args.model.model_name, split='vali', max_length=args.model.max_length)
++    eval_data = ncRNA_Category_Classification(data_path=args.task.data_path, model_name=args.model.model_name, split='validation', max_length=args.model.max_length)

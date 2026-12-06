@@ -1,0 +1,107 @@
+schema_version: 1
+default_profile: native_capability
+models_registry: configs/models.yaml
+output_manifest: outputs/rna_context_pairs.jsonl
+
+matrix:
+  lengths: [512, 768, 1000]
+  pattern_size_mode: fraction
+  pattern_lengths: []
+  pattern_fractions: [0.03125]
+  positions: [0.50]
+  seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+pattern_families: [composition_conditioned_structure]
+pattern_ids: [native_low_complexity]
+
+backgrounds:
+  balanced_iid:
+    enabled: false
+    source_type: synthetic
+    probabilities: {A: 0.25, C: 0.25, G: 0.25, T: 0.25}
+  specified_gc:
+    enabled: false
+    source_type: synthetic
+    gc_values: [0.30, 0.50, 0.70]
+  markov:
+    enabled: false
+    source_type: synthetic
+    initial: {A: 0.25, C: 0.25, G: 0.25, T: 0.25}
+    transitions:
+      A: {A: 0.70, C: 0.10, G: 0.10, T: 0.10}
+      C: {A: 0.10, C: 0.70, G: 0.10, T: 0.10}
+      G: {A: 0.10, C: 0.10, G: 0.70, T: 0.10}
+      T: {A: 0.10, C: 0.10, G: 0.10, T: 0.70}
+  real_mrna:
+    enabled: true
+    source_type: real
+    path: data/mRNA.tsv
+    id_column: id
+    sequence_column: sequences
+    short_sequence_policy: length_bin_full
+    length_tolerance_fraction: 0.01
+
+controls:
+  types: [structured, native]
+
+sampling:
+  representation_distance_bins: [0, 8, 32, 128, 512, 1024, 2048, 4096, 10240]
+  far_field_threshold: 1024
+  anisotropy_pair_sample_size: 2048
+  context_pair_sample_size: 512
+  max_positions_per_bin: 1024
+  max_pair_groups: null
+
+cosine:
+  dtype: bfloat16
+  device: auto
+  resume: true
+  context:
+    max_positions_per_context: 512
+    max_pairs_per_metric: 4096
+    anisotropy_match_base: true
+    motif_interior_trim: 0
+    background_exclusion_radius: 8
+    trajectory:
+      enabled: false
+      positions_per_base_region: 2
+      projection_dim: 0
+      projection_seed: 1729
+  diffusion:
+    distance_bins: [0, 8, 32, 128, 512, 1024, 2048, 4096, 10240]
+    far_field_threshold: 1024
+    relative_distal_threshold: 0.75
+    relative_distal_thresholds: [0.25, 0.50, 0.75]
+    max_positions_per_bin: 1024
+
+attention:
+  enabled: false
+  layers: all
+  heads: all
+  heatmap_window: 1022
+  heatmap_pool_size: 0
+  heatmap_norm_quantile: 0.995
+  query_chunk_size: 32
+  batch_size: 1
+  dtype: bfloat16
+
+profiles:
+  native_capability: {}
+  smoke:
+    matrix:
+      lengths: [1000]
+      pattern_size_mode: fraction
+      pattern_lengths: []
+      pattern_fractions: [0.03125]
+      positions: [0.50]
+      seeds: [0]
+    backgrounds:
+      balanced_iid:
+        enabled: false
+      real_mrna:
+        enabled: true
+    sampling:
+      anisotropy_pair_sample_size: 64
+      context_pair_sample_size: 64
+      max_positions_per_bin: 128
+      max_pair_groups: 1

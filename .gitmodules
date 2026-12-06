@@ -1,0 +1,6 @@
+[submodule "vendor/RNAGym"]
+	path = vendor/RNAGym
+	url = https://github.com/MarksLab-DasLab/RNAGym.git
+[submodule "vendor/RIBOSPAN-FM"]
+	path = vendor/RIBOSPAN-FM
+	url = https://github.com/GAIR-NLP/RIBOSPAN-FM.git

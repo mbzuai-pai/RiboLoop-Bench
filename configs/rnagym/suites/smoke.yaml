@@ -1,0 +1,19 @@
+# Wiring check: two models, four assays, thirty-two variants each.
+# A smoke result is never scientific evidence; it exists to prove the path runs.
+schema_version: 1
+suite: smoke
+protocol: ../protocol.yaml
+models: ../models.yaml
+
+model_aliases:
+  - RNA-FM
+  - Riboloop-10M-Base
+
+shards_per_model: 1
+assay_limit: 4
+variant_limit: 32
+
+resources:
+  accelerators: 1
+  execution: serial
+  expected_units: 2

@@ -1,0 +1,26 @@
+schema_version: 1
+source:
+  paper: "RIBOSPAN: A Long-Context RNA Foundation Model for Versatile RNA Modeling"
+  arxiv_id: "2608.22849"
+  table_label: tab:rna-type-representation
+  metric_definition: leave-one-out cosine 10-NN
+columns: [overall, functional, regulatory, long, rfam]
+rows:
+  - model: RNA-FM
+    accuracy: [0.865033, 0.954608, 0.953270, 0.809924, 0.990485]
+    purity: [0.819314, 0.939623, 0.941489, 0.727898, 0.986791]
+  - model: RiNALMo
+    accuracy: [0.857395, 0.944081, 0.952534, 0.755867, 0.985000]
+    purity: [0.810520, 0.927728, 0.936635, 0.673561, 0.978312]
+  - model: AIDO.RNA-CDS
+    accuracy: [0.805125, 0.954296, 0.870781, 0.841973, 0.952242]
+    purity: [0.735243, 0.935233, 0.813092, 0.770362, 0.936439]
+  - model: HydraRNA
+    accuracy: [0.861264, 0.976237, 0.925640, 0.883771, 0.987606]
+    purity: [0.811502, 0.968406, 0.894370, 0.828219, 0.984218]
+  - model: RIBOSPAN-10K-15
+    accuracy: [0.898861, 0.980621, 0.959391, 0.889375, 0.983818]
+    purity: [0.859254, 0.971592, 0.945871, 0.836246, 0.974148]
+  - model: RIBOSPAN-10K-40
+    accuracy: [0.898616, 0.980933, 0.958087, 0.891010, 0.983970]
+    purity: [0.858702, 0.971944, 0.944456, 0.836643, 0.975118]

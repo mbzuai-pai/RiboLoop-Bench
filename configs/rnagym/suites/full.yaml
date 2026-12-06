@@ -1,0 +1,29 @@
+# The complete selected matrix: every model chosen for measurement, over all 70 assays.
+#
+# RIBOSPAN-10K-15 is behind manual-review access, so the RIBOSPAN comparison runs on the
+# public 1K pair at matched context; the registry still declares it, so its absence is
+# recorded rather than silent.
+schema_version: 1
+suite: full
+protocol: ../protocol.yaml
+models: ../models.yaml
+
+model_aliases:
+  - evo2_7b
+  - evo2_7b_262k
+  - evo2_7b_base
+  - RNA-FM
+  - RNAErnie
+  - AIDO.RNA-CDS
+  - RiNALMo
+  - RIBOSPAN-1K-15
+  - RIBOSPAN-1K-40
+  - Riboloop-10M-Base
+  - Riboloop-100M-Base
+
+shards_per_model: 1
+
+resources:
+  accelerators: 1
+  execution: serial
+  expected_units: 11

@@ -1,0 +1,20 @@
+schema_version: 1
+protocol: ../protocol.yaml
+suite: rna-type-24x1
+rna_type:
+  enabled: true
+  rows: 90000
+  shards_per_model: 12
+  batch_token_budget:
+    Riboloop-10M-Base: 32768
+    Riboloop-100M-Base: 8192
+  max_batch_size: 64
+long_context:
+  enabled: false
+  shards_per_model: 1
+  profile: smoke
+resources:
+  unit_gpu_slots: 1
+  group_size: 1
+  expected_units: 24
+  expected_groups: 24

@@ -1,0 +1,9 @@
+schema_version: 1
+archive:
+  filename: RNAscope_all_datasets.zip
+  size: 478525004
+  sha256: f79cb8e2e0dc5c89f32b3e8cbf6cbbb34b9a01cf589f92b5e8a92631794b03fc
+extracted:
+  file_count: 44
+  total_bytes: 2082631086
+  dataset_checksum: sha256:40eb8c2c4982ea4d308603e6f452360f8f770c74fa998f8f82828811883891b2

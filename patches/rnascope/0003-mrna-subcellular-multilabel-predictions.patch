@@ -1,0 +1,12 @@
+--- a/scripts/function_mrna_subcellular_localization.py
++++ b/scripts/function_mrna_subcellular_localization.py
+@@ -151,8 +151,7 @@
+                     input_tokens = backbone(input_tokens, attention_mask=attention_mask)
+                 prediction, loss = model(input_tokens, labels, remove_start_stop=args.model.remove_start_stop, remove_stop=args.model.remove_stop, remove_start=args.model.remove_start, attention_mask=attention_mask)
+ 
+-                predicted_classes = torch.argmax(prediction, dim=1)
+-                all_predictions.extend(predicted_classes.cpu().numpy())
++                all_predictions.extend(prediction.cpu().numpy())
+                 all_labels.extend(labels.cpu().numpy())
+ 
+         all_predictions = np.array(all_predictions)

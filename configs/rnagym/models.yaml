@@ -1,0 +1,252 @@
+# The benchmarked model matrix.
+#
+# Each entry names a model card of configs/models.yaml (`card:`), which says how to load the
+# model (family, weights, alphabet), and may override the card's operating point
+# (`nucleotide_limit`, `dtype`, `inference_k`). The other keys are RNAGym's own: `alias` names
+# the row and its score column `<alias>_score`, so it must never change; `scoring_mode` is the
+# estimator; `batch_size` the variants per forward pass; `notes` free text.
+#
+# `nucleotide_limit` is the model's real learned capacity, not an aspiration: windowing
+# uses it, so an inflated value silently changes what a model was shown. `status` records
+# whether an entry may enter a formal campaign directly (`enabled`), needs a recorded
+# runtime check first (`preflight_required`), or is declared but not runnable
+# (`unavailable`, which a suite is forbidden to select).
+#
+# Every manifest records a fingerprint of the fields that can change a score: `alias`,
+# `scoring_mode`, and the card's `family`, `source`, `revision`, `alphabet`, `nucleotide_limit`,
+# `dtype` and `inference_k` (as overridden here). Editing one of them, here or on the card,
+# invalidates existing manifests; editing `notes`, `batch_size`, `status`, comments or a card's
+# `parameters` and `path_env` does not.
+schema_version: 1
+
+models:
+  # ---------------------------------------------------------------- Evo 2 (causal)
+  # Evo 2 is a genomic DNA model whose published variant protocol scores a centred
+  # window of genomic context. Scoring short isolated RNA constructs is off-distribution
+  # for it; that is a property of the comparison, not a defect of this implementation,
+  # and it belongs in the interpretation of any Evo 2 row.
+  #
+  # The published Evo baseline scores the mutated sequence alone rather than its
+  # difference from the wild type. Within one assay the wild-type term is a constant, and
+  # every metric here is rank-based and sign-agnostic, so the two conventions give
+  # identical per-assay numbers.
+  - alias: evo2_7b
+    card: Evo2-7B
+    scoring_mode: autoregressive_mean_loglik
+    batch_size: 1
+    status: preflight_required
+    notes: >-
+      Needs evo2 >= 0.5.5, whose bfloat16 path runs without Transformer Engine on any
+      supported accelerator. Gate on the upstream numerical check
+      (python -m evo2.test.test_evo2 --model_name evo2_7b, expected loss 0.3477 and
+      accuracy 86.346) before any formal row: a Blackwell card has been reported to
+      produce silently wrong logits that only this check catches.
+
+  - alias: evo2_7b_262k
+    card: Evo2-7B-262K
+    scoring_mode: autoregressive_mean_loglik
+    batch_size: 1
+    status: preflight_required
+    notes: >-
+      The packaged configuration and the Hub configuration disagree on the rotary
+      embedding base, and this variant has no entry in the upstream numerical check, so
+      there is no published gate for it. Treat any row as provisional until a local
+      equivalence check against evo2_7b on shared inputs is recorded.
+
+  - alias: evo2_7b_base
+    card: Evo2-7B-Base
+    scoring_mode: autoregressive_mean_loglik
+    batch_size: 1
+    status: preflight_required
+    notes: >-
+      Pretraining-only checkpoint, trained at 8192 context. Gate on the upstream check
+      (expected loss 0.3521 and accuracy 85.921).
+
+  # ---------------------------------------------------------- Masked RNA/DNA encoders
+  - alias: RNA-FM
+    card: RNA-FM
+    scoring_mode: masked_marginals
+    batch_size: 64
+    status: enabled
+    notes: >-
+      Scored through the authors' own fm package (the rna-fm dependency), which is what
+      produces the published RNAGym row; RNAFM_PACKAGE_PATH optionally points at another
+      copy of that package. The Hugging Face port is a different implementation and would
+      be a different row.
+
+  - alias: RNAErnie
+    card: RNAErnie-multimolecule
+    scoring_mode: masked_marginals
+    batch_size: 64
+    status: preflight_required
+    notes: >-
+      Learned absolute positions cap this model at 511 nucleotides, the shortest budget in
+      the matrix, so it is windowed on the 21 assays longer than that while a 1022-budget
+      model is windowed on 14. Weights are AGPL-3.0 and were serialized by a transformers
+      major version that conflicts with the RIBOSPAN pin, so it needs its own environment.
+
+  - alias: AIDO.RNA-CDS
+    card: AIDO.RNA-1.6B-CDS
+    scoring_mode: masked_marginals
+    batch_size: 16
+    status: preflight_required
+    notes: >-
+      The repository ships no remote code and no tokenizer, so it loads through the
+      vendored rnabert package rather than the plain auto classes. Its 16-token vocabulary
+      holds both T and U; the tokenizer folds U to T, verified against the released
+      tokenizer, so a logit must be read at T. float32 is required and is also the precision
+      the checkpoint's own config declares: at bfloat16 and float16 the forward pass fails
+      because the attention bias is not cast with the projections. Weights are under a
+      community licence.
+
+  - alias: RiNALMo
+    card: RiNALMo
+    scoring_mode: masked_marginals
+    batch_size: 16
+    status: preflight_required
+    notes: >-
+      The original 22-token alphabet has no U token: it encodes sequences by rewriting U
+      to T, but a bare lookup of U returns the unknown-token id. The published RNAGym
+      baseline reads logits at U and therefore scores every uracil substitution against
+      the unknown token, which plausibly explains its weak published number. This adapter
+      folds U to T on both the sequence and the logit lookup, so its row is not expected
+      to reproduce the published one and must not be compared to it as if it were.
+
+  # RIBOSPAN ships one checkpoint per (context length, mask ratio) pair. The 1K pair below
+  # is the selected comparison: matched 1024-token context, 15 vs 40 percent masking, so the
+  # mask ratio is the only variable. Both are public. The 10K entries stay declared, and out
+  # of every suite, so the reason they are not run is recorded rather than lost.
+  - alias: RIBOSPAN-1K-15
+    card: RIBOSPAN-1K-15
+    dtype: bfloat16
+    scoring_mode: masked_marginals
+    batch_size: 8
+    status: preflight_required
+    notes: >-
+      1024-token context at 15 percent masking. Public, 1.61B parameters, 6.4 GB in float32.
+      Its 16-token vocabulary holds both T and U, but the tokenizer rewrites U to T, so a
+      logit must be read at T. Weights are under the RIBOSPAN non-commercial model licence,
+      which is not the Apache licence of its code.
+
+  - alias: RIBOSPAN-1K-40
+    card: RIBOSPAN-1K-40
+    dtype: bfloat16
+    scoring_mode: masked_marginals
+    batch_size: 8
+    status: preflight_required
+    notes: >-
+      Identical architecture and context to RIBOSPAN-1K-15, pretrained at 40 percent masking.
+      Paired with it, this isolates the mask ratio; neither is a stand-in for a 10K
+      checkpoint, and neither may be labelled as one.
+
+  - alias: RIBOSPAN-10K-15
+    card: RIBOSPAN-10K-15
+    nucleotide_limit: 10238
+    dtype: bfloat16
+    scoring_mode: masked_marginals
+    batch_size: 8
+    status: preflight_required
+    notes: >-
+      Declared but not selected by any suite. Access is gated behind manual review, and its
+      10238-nucleotide budget would make it the only entry that sees every assay untruncated
+      — which is a different comparison than the 1K pair, not a better version of it.
+
+  # ------------------------------------------------ official-aligned protocol (wt-marginals)
+  # These are not additional models. They are the same checkpoints scored with the
+  # wild-type-marginal estimator, which is what RNAGym's own released RNA-FM and RNAErnie
+  # predictions used. Scoring this repository's metric code over those released predictions
+  # reproduces the published leaderboard to three decimals for all eight baselines, so the
+  # metric, the aggregation, and the assay set are already identical — the estimator is the
+  # only remaining difference. Running these makes a row placeable beside the published table.
+  #
+  # Evo 2 needs no wt entry: the published Evo 2 row already uses the autoregressive mean
+  # log-likelihood that the main entries use, so it is aligned as it stands.
+  - alias: RNA-FM-wt
+    card: RNA-FM
+    scoring_mode: wt_marginals
+    batch_size: 1
+    status: enabled
+    notes: >-
+      Same checkpoint as RNA-FM, scored with wt-marginals. This is the estimator RNAGym's own
+      released RNA-FM predictions used, so this row is the one that can be set beside them.
+
+  - alias: Riboloop-10M-Base-wt
+    card: 10M-Alpha
+    inference_k: 12
+    scoring_mode: wt_marginals
+    batch_size: 1
+    status: enabled
+    notes: Same frozen snapshot and K as Riboloop-10M-Base, scored with wt-marginals.
+
+  - alias: Riboloop-100M-Base-wt
+    card: 100M-Alpha
+    inference_k: 12
+    scoring_mode: wt_marginals
+    batch_size: 1
+    status: enabled
+    notes: Same frozen snapshot and K as Riboloop-100M-Base, scored with wt-marginals.
+
+  - alias: RIBOSPAN-1K-15-wt
+    card: RIBOSPAN-1K-15
+    dtype: bfloat16
+    scoring_mode: wt_marginals
+    batch_size: 64
+    status: enabled
+    notes: Same checkpoint as RIBOSPAN-1K-15, scored with wt-marginals.
+
+  - alias: RIBOSPAN-1K-40-wt
+    card: RIBOSPAN-1K-40
+    dtype: bfloat16
+    scoring_mode: wt_marginals
+    batch_size: 64
+    status: enabled
+    notes: Same checkpoint as RIBOSPAN-1K-40, scored with wt-marginals.
+
+  - alias: AIDO.RNA-CDS-wt
+    card: AIDO.RNA-1.6B-CDS
+    scoring_mode: wt_marginals
+    batch_size: 16
+    status: enabled
+    notes: >-
+      Same checkpoint as AIDO.RNA-CDS, scored with wt-marginals. float32 for the same reason:
+      its attention bias is not cast with the projections at reduced precision.
+
+  - alias: RiNALMo-wt
+    card: RiNALMo
+    scoring_mode: wt_marginals
+    batch_size: 16
+    status: enabled
+    notes: >-
+      Same checkpoint as RiNALMo, scored with wt-marginals. Note this still will not match the
+      published RiNALMo row, which used per-position masking of the mutated sequence and reads
+      logits at a base its alphabet does not contain.
+
+  - alias: RNAErnie-wt
+    card: RNAErnie-multimolecule
+    scoring_mode: wt_marginals
+    batch_size: 64
+    status: enabled
+    notes: >-
+      Same checkpoint as RNAErnie, scored with wt-marginals, which is what the published
+      RNAErnie row used. Its 511-nucleotide budget still applies.
+
+  # -------------------------------------------------------------------- RiboLoop
+  # Frozen Base snapshots at a prespecified K. K is not tuned per task here: a
+  # best-of-sweep K would make the row a selected maximum rather than a measurement.
+  - alias: Riboloop-10M-Base
+    card: 10M-Alpha
+    inference_k: 12
+    scoring_mode: masked_marginals
+    batch_size: 64
+    status: enabled
+    notes: >-
+      Learned absolute positions cap it at 1022 nucleotides.
+
+  - alias: Riboloop-100M-Base
+    card: 100M-Alpha
+    inference_k: 12
+    scoring_mode: masked_marginals
+    batch_size: 32
+    status: enabled
+    notes: >-
+      The same 1022-nucleotide cap.

@@ -1,0 +1,35 @@
+# The official-aligned protocol: the estimator each published RNAGym row actually used.
+#
+# Scoring this repository's metric code over RNAGym's released per-variant predictions
+# reproduces the published leaderboard to three decimals for all eight baselines, so the
+# metric, the aggregation, and the 70-assay set are already identical between the two. The
+# estimator is the only remaining difference, and this suite removes it: wt-marginals for
+# every masked encoder, matching the published RNA-FM and RNAErnie rows, and the unchanged
+# autoregressive reduction for Evo 2, which already matches.
+#
+# A row from this suite may be placed beside the published table. A row from
+# configs/rnagym/suites/full.yaml may not, and reports the masked-marginal estimator instead.
+schema_version: 1
+suite: aligned
+protocol: ../protocol.yaml
+models: ../models.yaml
+
+model_aliases:
+  - RNA-FM-wt
+  - RNAErnie-wt
+  - RIBOSPAN-1K-15-wt
+  - RIBOSPAN-1K-40-wt
+  - AIDO.RNA-CDS-wt
+  - RiNALMo-wt
+  - Riboloop-10M-Base-wt
+  - Riboloop-100M-Base-wt
+  - evo2_7b
+  - evo2_7b_base
+  - evo2_7b_262k
+
+shards_per_model: 1
+
+resources:
+  accelerators: 1
+  execution: serial
+  expected_units: 11

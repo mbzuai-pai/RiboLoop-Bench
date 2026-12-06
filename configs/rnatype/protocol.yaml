@@ -1,0 +1,67 @@
+schema_version: 1
+
+upstream:
+  repository: https://github.com/GAIR-NLP/RIBOSPAN-FM
+  commit: 898821f6594e7385d5064a676233ac8a0e1b9edf
+  submodule_path: vendor/RIBOSPAN-FM
+  paper:
+    arxiv_id: "2608.22849"
+    source_retrieved: "2026-08-26"
+
+data:
+  rna_type_sequences:
+    relative_path: ribospan_benchmarks/benchmark_projects/RNA_Type_Representation_Benchmark/data/overall_sequences.tsv
+    rows: 90000
+    bytes: 73004684
+    sha256: 5091ab5235875f5859a02a52c6c976ea162101c7d931f41b185841151e9db2ae
+  rfam_annotations:
+    relative_path: ribospan_benchmarks/benchmark_projects/RNA_Type_Representation_Benchmark/data/rfam_annotations.tsv.gz
+    bytes: 442628509
+    sha256: 8bfd203c8fc773f0d0c5f41c6ce7568d6df468574818278a6ad535fd870a0a7e
+    download_url: https://media.githubusercontent.com/media/GAIR-NLP/RIBOSPAN-FM/898821f6594e7385d5064a676233ac8a0e1b9edf/ribospan_benchmarks/benchmark_projects/RNA_Type_Representation_Benchmark/data/rfam_annotations.tsv.gz
+  long_context_mrna:
+    relative_path: ribospan_benchmarks/benchmark_projects/Long_Context_Representation_Benchmark/data/mRNA.tsv
+    rows: 10000
+    bytes: 28178158
+    sha256: c7c345b1ed65d7f1585dcd39130000cc19a11922411a5456de2954a258988823
+
+models:
+  # Each entry names a card in configs/models.yaml and may override its operating point (nucleotide_limit,
+  # dtype, inference_k); `alias` is the name in every output.
+  - card: 10M-Alpha
+    alias: Riboloop-10M-Base
+    hidden_size: 640
+    inference_k: 12
+  - card: 100M-Alpha
+    alias: Riboloop-100M-Base
+    hidden_size: 2048
+    inference_k: 12  # the card's own default is 8
+
+rna_type:
+  pooling: mean
+  representation: final_hidden_state
+  inference_dtype: bfloat16
+  storage_dtype: float32
+  truncate: prefix
+  knn_k: 10
+  metric: cosine
+  protocol: leave_one_out
+  min_type_count: 20
+  long_original_length_gt: 1024
+  rfam_top_k: 20
+  expected_counts:
+    overall: 89955
+    functional: 60892
+    regulatory: 29895
+    long: 17130
+    rfam: 33000
+
+long_context:
+  mode: native_capability_only
+  lengths: [512, 768, 1000]
+  transcript_pairs_per_length: 10
+  paper_lengths: [1024, 2048, 4096, 8192, 10240]
+  unsupported_reason: native context unsupported
+  inference_dtype: bfloat16
+  storage_dtype: float32
+  position_extension: none

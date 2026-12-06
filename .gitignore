@@ -1,0 +1,64 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+
+# Environments
+.venv/
+venv/
+env/
+.conda/
+
+# Tool caches
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+
+# Docs build
+docs/site/
+
+# ML artifacts and local outputs
+/data/
+/outputs/
+/checkpoints/
+/artifacts/
+wandb/
+mlruns/
+lightning_logs/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.h5
+*.onnx
+
+# Secrets and local config
+.env
+.env.*
+*.key
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Third-party sources fetched at setup, not committed (see THIRD_PARTY_NOTICES.md)
+/vendor/rnascope-upstream/
+/vendor/rna-llm-folding/
+
+# Local run state and caches
+/local/
+/runs/
+*.7z

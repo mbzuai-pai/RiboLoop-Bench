@@ -1,0 +1,49 @@
+schema_version: 1
+
+# RNA-ligand binding sites. Data: configs/binding/rna_ligand/. Guide: docs/user/benchmarks/binding.md.
+
+task:
+  unit: rna_ligand_pair        # one RNA sequence, one ligand, one per-residue label
+  label: per_residue_binary    # 1 = the residue is in a pocket of the ligand
+  pairs: 435
+  sequences: 252
+  ligands: 215
+  structures: 483
+
+sources:
+  pockets:
+    repository: https://github.com/COSBlab/HARIBOSS-data
+    release: "2026-10-15"
+    tables: [hariboss_df.csv, hariboss_lig_df.csv]
+  ligands:
+    source: https://hariboss.pasteur.cloud/compounds/?format=csv   # the SMILES
+    retrieved: "2026-10-27"
+  structures:
+    source: RCSB                      # mmCIF _pdbx_poly_seq_scheme and _entity_poly
+    retrieved: "2026-10-27"
+
+selection:
+  composition: RNA                    # no protein or DNA chain in the entry
+  one_sequence: true                  # all RNA chains of the entry carry one sequence
+  rna_of_a_ligand: claimed_chains     # identical chains give the union
+  residue_numbers: auth_seq_id
+  non_polymer_numbers: skip
+  ambiguous_numbers: letter_else_drop # insertion codes
+  non_standard_residue: rcsb_parent   # HARIBOSS X -> A/C/G/U of the RCSB canonical sequence, else N
+  collapse: pair                      # one row per (sequence, ligand)
+  collapse_rule: union
+
+split:
+  homology:
+    search: blastn                    # -task blastn -evalue 1e-3 -strand plus -max_target_seqs 500
+    min_identity: 30.0                # percent
+    min_coverage: 0.8                 # of the shorter sequence
+  protocols:
+    sequence: [homologous_sequence]
+    ligand: [same_ligand]
+    sequence_ligand: [homologous_sequence, same_ligand]
+  ratios: {train: 0.7, valid: 0.1, test: 0.2}
+  assignment: greedy_largest_first    # each group to the partition furthest below its target
+
+tools:
+  ncbi_blast: "2.10.1"

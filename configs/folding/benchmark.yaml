@@ -1,0 +1,25 @@
+# RNA-LLM Folding: the shipped operating points and the training protocol of the heads.
+#
+# Each model names a card of configs/models.yaml (`card`) and overrides only its loop count (`inference_k`).
+# `name` prefixes the embedding files (<name>_<dataset>.h5) and names the model in every result table, so it never
+# changes. `riboloop-bench folding extract --model <alias>` embeds any carded model in float32.
+schema_version: 1
+
+models:
+  - {name: Riboloop-10M-Base, card: 10M-Alpha, inference_k: 12, batch_size: 8}
+  - {name: Riboloop-100M-Base, card: 100M-Alpha, inference_k: 8, batch_size: 4}
+  # The 100M model at K = 12, the loop count of the other benchmarks; its heads are trained separately.
+  - {name: Riboloop-100M-Base-K12, card: 100M-Alpha, inference_k: 12, batch_size: 4,
+     checkpoint_dir: Riboloop-100M-Base}
+  - {name: GB.RNA-650M, card: GB.RNA-650M, loader: gbrna, batch_size: 4}
+  - {name: GB.RNA-1.6B, card: GB.RNA-1.6B, loader: gbrna, batch_size: 4}
+  - {name: RIBOSPAN-1K-15, card: RIBOSPAN-1K-15, batch_size: 4}
+  - {name: RIBOSPAN-1K-40, card: RIBOSPAN-1K-40, batch_size: 4}
+  - {name: RIBOSPAN-10K-15, card: RIBOSPAN-10K-15, batch_size: 4}
+
+# The released protocol of the 2D ResNet head (Zablocki et al., 2025); the seed is this repository's choice.
+training:
+  batch_size: 4
+  epochs: 15
+  learning_rate: 1.0e-4
+  seed: 42

@@ -1,0 +1,37 @@
+site_name: RiboLoop-Bench
+docs_dir: user
+site_dir: site
+
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - content.code.copy
+    - search.highlight
+
+plugins:
+  - search
+
+nav:
+  - Home: index.md
+  - Datasets: datasets.md
+  - Models: models.md
+  - Adding a benchmark: adding-a-benchmark.md
+  - Zero-shot:
+      - RNAGym: benchmarks/rnagym.md
+  - Frozen embeddings:
+      - RNA-Type: benchmarks/rnatype.md
+      - RNA-Scope: benchmarks/rnascope.md
+      - RNA-LLM Folding: benchmarks/folding.md
+      - Stacked 2D splits: benchmarks/stacked-splits.md
+      - PhyloBench: benchmarks/phylobench.md
+      - BindingBench: benchmarks/binding.md
+  - Analysis: analysis.md
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - toc:
+      permalink: true

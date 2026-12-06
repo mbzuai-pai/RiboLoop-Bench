@@ -1,0 +1,20 @@
+schema_version: 1
+protocol: ../protocol.yaml
+suite: full
+rna_type:
+  enabled: true
+  rows: 90000
+  shards_per_model: 8
+  batch_token_budget:
+    Riboloop-10M-Base: 32768
+    Riboloop-100M-Base: 8192
+  max_batch_size: 64
+long_context:
+  enabled: true
+  shards_per_model: 4
+  profile: native_capability
+resources:
+  unit_gpu_slots: 1
+  group_size: 8
+  expected_units: 24
+  expected_groups: 3

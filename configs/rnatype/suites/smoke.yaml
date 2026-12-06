@@ -1,0 +1,20 @@
+schema_version: 1
+protocol: ../protocol.yaml
+suite: smoke
+rna_type:
+  enabled: true
+  rows: 32
+  shards_per_model: 1
+  batch_token_budget:
+    Riboloop-10M-Base: 2048
+    Riboloop-100M-Base: 2048
+  max_batch_size: 4
+long_context:
+  enabled: true
+  shards_per_model: 1
+  profile: smoke
+resources:
+  unit_gpu_slots: 1
+  group_size: 4
+  expected_units: 4
+  expected_groups: 1
