@@ -133,7 +133,7 @@ RIBOLOOP_RNASCOPE_ARCHIVE=RNAscope.zip pytest tests/rnascope -m upstream   # als
 
 | Item | Terms |
 |---|---|
-| RNA-Scope datasets | CC BY-NC-SA 4.0, as stated on the [RNA-Scope dataset page](https://www.kaggle.com/rnascopedata/release). |
+| RNA-Scope datasets | CC BY-NC-SA 4.0, as stated on the [RNA-Scope dataset page](https://www.kaggle.com/datasets/b0aeeed2f6b3dfd43c1ab33b58467a466308d056b6868d861ad00e1074ce384d). |
 | RNA-Scope source | Not included: each user fetches it. `patches/rnascope/` holds only short context excerpts. |
 | Code bundled in the archive (ESM, RNA-FM, RiNALMo, DNABERT-2, HyenaDNA, Nucleotide Transformer, SpliceBERT, 3UTRBERT, RNABERT) | Their original projects' terms. A run imports RNA-Scope's dataset, head and trainer modules, which load some bundled tokenizers; no bundled weights are used. |
 | Model weights | Not included; model-card terms apply. |
