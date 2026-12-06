@@ -17,7 +17,6 @@ to the benchmark protocol; the foundation model stays frozen.
 ## Download
 
 ```bash
-hf auth login
 hf download mbzuai-pai-lab/RiboLoop-FM-Benchmark-RNAGym-Fitness \
   --type dataset --revision main --local-dir data/rnagym
 ```

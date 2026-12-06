@@ -6,9 +6,9 @@
   <a href="https://pa-interp.github.io/riboloop/"><img src="https://pa-interp.github.io/riboloop/brand/badges/page.svg" alt="Project page: open" height="24"></a>
   <a href="https://riboloop-demo.hf.space"><img src="https://pa-interp.github.io/riboloop/brand/badges/demo.svg" alt="Demo: try it" height="24"></a>
   <a href="https://pa-interp.github.io/riboloop/"><img src="https://pa-interp.github.io/riboloop/brand/badges/paper.svg" alt="Paper: coming soon" height="24"></a>
-  <a href="https://github.com/mbzuai-pai/RiboLoop"><img src="https://pa-interp.github.io/riboloop/brand/badges/code.svg" alt="Code: coming soon" height="24"></a>
-  <a href="https://huggingface.co/collections/mbzuai-pai-lab/riboloop-foundation-models-6b0728d48b18b4207d600c42"><img src="https://pa-interp.github.io/riboloop/brand/badges/models.svg" alt="Models: coming soon" height="24"></a>
-  <a href="https://huggingface.co/collections/mbzuai-pai-lab/riboloop-benchmark-datasets-6b0728d955f90e6d55059fa3"><img src="https://pa-interp.github.io/riboloop/brand/badges/datasets.svg" alt="Datasets: coming soon" height="24"></a>
+  <a href="https://github.com/mbzuai-pai/RiboLoop"><img src="https://pa-interp.github.io/riboloop/brand/badges/code.svg" alt="Code: GitHub" height="24"></a>
+  <a href="https://huggingface.co/collections/mbzuai-pai-lab/riboloop-foundation-models-6b0728d48b18b4207d600c42"><img src="https://pa-interp.github.io/riboloop/brand/badges/models.svg" alt="Models: Hugging Face" height="24"></a>
+  <a href="https://huggingface.co/collections/mbzuai-pai-lab/riboloop-benchmark-datasets-6b0728d955f90e6d55059fa3"><img src="https://pa-interp.github.io/riboloop/brand/badges/datasets.svg" alt="Datasets: Hugging Face" height="24"></a>
 </p>
 <!-- /riboloop:header -->
 
@@ -38,9 +38,6 @@ The [dataset guide](docs/user/datasets.md) links the seven benchmark data packag
 The model is never updated. Where a benchmark trains a head, the commands train it too, with the released protocol.
 
 ## Installation
-
-Authenticate for code access with `gh auth login` and `gh auth setup-git`.
-Use `hf auth login` for the model and dataset repositories.
 
 One environment runs every benchmark. [uv](https://docs.astral.sh/uv/) builds it from `uv.lock`, so every machine
 gets the same versions: Python 3.12, PyTorch 2.7.1, `transformers` 4.57.6 and the rest pinned.
@@ -124,6 +121,16 @@ The code is released under the [PolyForm Noncommercial License 1.0.0](LICENSE), 
 Third-party code, models and data keep their own terms: see
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), and cite each benchmark's authors as its guide asks.
 
+<!-- riboloop:resources (made by the RiboLoop brand kit; change release/pieces.json there, not this block) -->
 ## Project resources
 
-[RiboLoop](https://github.com/mbzuai-pai/RiboLoop) is the entry point for model inference, companion tools, and the release collections.
+| Resource | Where |
+|---|---|
+| Project page | [pa-interp.github.io/riboloop](https://pa-interp.github.io/riboloop/) |
+| Demo | [riboloop-demo.hf.space](https://riboloop-demo.hf.space) |
+| Paper | coming soon |
+| Code | [RiboLoop](https://github.com/mbzuai-pai/RiboLoop) (models and inference) · [RiboLoop-Bench](https://github.com/mbzuai-pai/RiboLoop-Bench) (benchmarks) · [RiboLoop-SAE](https://github.com/mbzuai-pai/RiboLoop-SAE) (sparse autoencoders) · [SAEFlow](https://github.com/mbzuai-pai/saeflow) (general SAE training) |
+| Models | [Foundation models](https://huggingface.co/collections/mbzuai-pai-lab/riboloop-foundation-models-6b0728d48b18b4207d600c42) · [Sparse autoencoders](https://huggingface.co/collections/mbzuai-pai-lab/riboloop-sparse-autoencoders-6b0728d5ab380775445fd420) · [Trained heads](https://huggingface.co/mbzuai-pai-lab/RiboLoop-Heads) |
+| Datasets | [Benchmark datasets](https://huggingface.co/collections/mbzuai-pai-lab/riboloop-benchmark-datasets-6b0728d955f90e6d55059fa3) · [SAE sequences and concepts](https://huggingface.co/collections/mbzuai-pai-lab/riboloop-sae-datasets-6b0728db37477c9c532573ce) |
+
+<!-- /riboloop:resources -->
